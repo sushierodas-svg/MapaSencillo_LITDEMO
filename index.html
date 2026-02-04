@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Map Lesson 3 | eSCHOLARIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #FFFFFF;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px rgba(24, 57, 66, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #183942 0%, #1f4a56 100%);
+            padding: 50px 40px;
+            color: white;
+            text-align: center;
+            border-bottom: 4px solid #F5BE10;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 8px;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            font-size: 1.15em;
+            color: #F5BE10;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .school-brand {
+            font-size: 0.95em;
+            color: #D96017;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 25px;
+            background: #FFFFFF;
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .lang-btn {
+            padding: 10px 28px;
+            border: 2px solid #183942;
+            background: #FFFFFF;
+            color: #183942;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.95em;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: #183942;
+            color: #F5BE10;
+            border-color: #183942;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(217, 96, 23, 0.2);
+        }
+
+        .content {
+            padding: 45px 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        .section-title {
+            color: #183942;
+            font-size: 1.4em;
+            font-weight: 900;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 3px solid #D96017;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-icon {
+            font-size: 1.3em;
+        }
+
+        .section-content {
+            color: #333333;
+            font-size: 1em;
+            font-weight: 400;
+            line-height: 1.8;
+            margin-left: 10px;
+        }
+
+        .section-content ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .section-content li {
+            margin-bottom: 12px;
+            padding-left: 28px;
+            position: relative;
+        }
+
+        .section-content li:before {
+            content: "▸";
+            color: #D96017;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.2em;
+        }
+
+        .section-content ol {
+            list-style: none;
+            margin-left: 0;
+            counter-reset: item;
+        }
+
+        .section-content ol li {
+            margin-bottom: 12px;
+            padding-left: 32px;
+            position: relative;
+            counter-increment: item;
+        }
+
+        .section-content ol li:before {
+            content: counter(item);
+            color: #FFFFFF;
+            background: #D96017;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .footer {
+            background: #F5F5F5;
+            padding: 25px;
+            text-align: center;
+            color: #183942;
+            font-size: 0.95em;
+            font-weight: 500;
+            border-top: 1px solid #E0E0E0;
+        }
+
+        .footer strong {
+            color: #D96017;
+            font-weight: 600;
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .language-selector {
+                display: none;
+            }
+
+            .footer {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 35px 25px;
+            }
+
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 30px 25px;
+            }
+
+            .language-selector {
+                gap: 10px;
+                padding: 20px;
+            }
+
+            .lang-btn {
+                padding: 9px 20px;
+                font-size: 0.9em;
+            }
+
+            .section-title {
+                font-size: 1.2em;
+            }
+
+            .section-content {
+                font-size: 0.95em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 id="title">Concept Map - Lesson 3</h1>
+            <p id="subtitle">Elements of Communication</p>
+            <div class="school-brand">eSCHOLARIS</div>
+        </div>
+
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="cambiarIdioma('en')">EN</button>
+            <button class="lang-btn" onclick="cambiarIdioma('es')">ES</button>
+        </div>
+
+        <div class="content">
+            <!-- ENGLISH VERSION -->
+            <div id="english-version">
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">📋</span>Task
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Create a concept map about the elements of communication.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">📖</span>Description
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Concept map with information about the different elements of communication.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">📚</span>Resources
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Comprehensive reading (Review the interactive guide)</li>
+                            <li>Videos</li>
+                            <li>Infographics</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">⚙️</span>Process
+                    </div>
+                    <div class="section-content">
+                        <ol>
+                            <li>Create a concept map about the topic Elements of Communication.</li>
+                            <li>Search for information that helps you enrich your work.</li>
+                            <li>Use illustrations.</li>
+                            <li>Be creative.</li>
+                            <li>You can work by hand or on a computer.</li>
+                            <li>Submit your work in this space in PNG format.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">✅</span>Product
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Concept map with all the elements of communication, their definition, interesting facts and illustrations.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SPANISH VERSION (hidden by default) -->
+            <div id="spanish-version" class="hidden">
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">📋</span>Tarea
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Mapa conceptual sobre los elementos de la comunicación.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">📖</span>Descripción
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Mapa conceptual con información de los diferentes elementos de la comunicación.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">📚</span>Recursos
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Lectura comprensiva (Revisa la guía interactiva)</li>
+                            <li>Videos</li>
+                            <li>Infografías</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">⚙️</span>Proceso
+                    </div>
+                    <div class="section-content">
+                        <ol>
+                            <li>Elabora un mapa conceptual sobre el tema Elementos de la comunicación.</li>
+                            <li>Busca información que te ayude a enriquecer tu trabajo.</li>
+                            <li>Usa ilustraciones.</li>
+                            <li>Sé creativo.</li>
+                            <li>Puedes trabajar a mano o en computadora.</li>
+                            <li>Sube tu trabajo en este espacio en formato PNG.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <div class="section-title">
+                        <span class="section-icon">✅</span>Producto
+                    </div>
+                    <div class="section-content">
+                        <ul>
+                            <li>Mapa conceptual con todos los elementos de la comunicación, su definición, datos interesantes e ilustraciones.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>💡 Tip:</strong> You can print this document or save it as PDF using your browser's print function.
+        </div>
+    </div>
+
+    <script>
+        function cambiarIdioma(idioma) {
+            // Update buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Show/hide versions
+            if (idioma === 'en') {
+                document.getElementById('english-version').classList.remove('hidden');
+                document.getElementById('spanish-version').classList.add('hidden');
+                document.querySelector('.footer').innerHTML = '<strong>💡 Tip:</strong> You can print this document or save it as PDF using your browser\'s print function.';
+            } else {
+                document.getElementById('english-version').classList.add('hidden');
+                document.getElementById('spanish-version').classList.remove('hidden');
+                document.querySelector('.footer').innerHTML = '<strong>💡 Consejo:</strong> Puedes imprimir este documento o guardarlo como PDF usando la función de impresión de tu navegador.';
+            }
+        }
+    </script>
+</body>
+</html>
